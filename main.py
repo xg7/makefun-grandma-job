@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
-"""makefun-grandma-job: explains the job to Grandma in one line.
+"""makefun-grandma-job: one-line job explanation for Grandma.
 
-Writes the one-line job explanation to /output/entry.txt.
+Writes the entry to /output/entry.txt.
 """
 
 from pathlib import Path
 
-ENTRY = (
-    "Grandma, I count numbers all day so the computer can tell "
-    "the shop which biscuits sell best, and they actually pay me for it."
-)
+ENTRY = "Grandma, I count numbers all day so the computer can tell the shop which biscuits sell best, and they actually pay me for it."
 
 
 def main() -> None:
