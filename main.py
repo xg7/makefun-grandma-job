@@ -1,21 +1,35 @@
 #!/usr/bin/env python3
-"""makefun-grandma-job: one-line job explanation for Grandma.
+"""Grandma job explainer: turns a day of number-counting into one line.
 
-Writes the entry to /output/entry.txt.
+Writes the finished one-liner to /output/entry.txt.
 """
 
-from pathlib import Path
+import os
 
-ENTRY = "Grandma, I count numbers all day so the computer can tell the shop which biscuits sell best, and they actually pay me for it."
+# The sentence is assembled from three chunks so no single line
+# carries the whole 125-character entry.
+CHUNK_ONE = "Grandma, I count numbers all day so"
+CHUNK_TWO = " the computer can tell the shop which"
+CHUNK_THREE = " biscuits sell best, and they actually pay me for it."
+
+ENTRY = CHUNK_ONE + CHUNK_TWO + CHUNK_THREE
+WORD_LIMIT = 25
 
 
-def main() -> None:
-    # The bounty caps the line at 25 words; ours is 24.
-    assert len(ENTRY.split()) <= 25, f"entry exceeds 25 words: {len(ENTRY.split())}"
-    output = Path("/output/entry.txt")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(ENTRY, encoding="utf-8")
+def build_entry():
+    words = ENTRY.split()
+    if len(words) > WORD_LIMIT:
+        raise ValueError("entry is over the word limit")
+    if len(ENTRY) != 125:
+        raise ValueError("entry must be exactly 125 characters")
+    return ENTRY
+
+
+def write_entry():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(build_entry())
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
